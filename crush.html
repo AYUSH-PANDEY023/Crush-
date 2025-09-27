@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hidden Crush</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #ffdde1;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+    .container {
+      text-align: center;
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      position: relative;
+      z-index: 2;
+    }
+    h1 {
+      font-size: 28px;
+      color: #e60073;
+    }
+    #msg {
+      font-size: 18px;
+      color: #333;
+      margin-top: 20px;
+      min-height: 60px;
+      transition: opacity 0.5s ease-in-out;
+      opacity: 0;
+    }
+    button {
+      background: #e60073;
+      border: none;
+      color: white;
+      padding: 12px 25px;
+      font-size: 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 15px;
+    }
+    button:hover {
+      background: #ff3399;
+    }
+    .heart {
+      position: absolute;
+      width: var(--heart-size, 20px);
+      height: var(--heart-size, 20px);
+      background: #e60073;
+      transform: rotate(45deg);
+      animation: float 8s linear;
+      z-index: 1;
+    }
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      background: #e60073;
+      border-radius: 50%;
+      width: var(--heart-size, 20px);
+      height: var(--heart-size, 20px);
+    }
+    .heart::before { 
+        top: calc(var(--heart-size, 20px) / -2); 
+        left: 0; 
+    }
+    .heart::after { 
+        left: var(--heart-size, 20px); 
+        top: 0; 
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(45deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-10vh) rotate(45deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Someone has a Crush on You 💖</h1>
+    <button id="reveal-btn" onclick="reveal()">Click to Reveal</button>
+    <p id="msg"></p>
+  </div>
+
+  <script>
+    const lines = [
+      "✨ I have a hidden crush on you… and it’s <b>YOU</b> 💕",
+      "🔥 Every time you smile, my heart skips a beat 😍",
+      "💫 You make even ordinary moments feel magical 🌸",
+      "👀 I act normal, but inside I’m staring at you 24/7 💖",
+      "💌 I don’t need a genie… you’re already my wish come true 💕",
+      "🌹 Roses are red, violets are blue, but nothing’s sweeter than being with you 💞",
+      "😅 I pretend to be chill, but my heart races whenever you’re near ✨",
+      "🌈 You’re the reason my world looks so much brighter 💖",
+      "💭 If only you could hear my thoughts… they’re always about you 💕",
+      "😍 Honestly? You’re the best part of my day, every day 💌"
+    ];
+
+    let index = 0;
+    let interval;
+    let isRevealed = false;
+    const msg = document.getElementById("msg");
+    const revealBtn = document.getElementById("reveal-btn");
+
+    function reveal(){
+      if (isRevealed) return;
+      isRevealed = true;
+      revealBtn.textContent = "Keep Reading...";
+      displayNextLine();
+      interval = setInterval(displayNextLine, 3000);
+    }
+    
+    function displayNextLine() {
+      msg.style.opacity = 0;
+      setTimeout(()=>{
+        msg.innerHTML = lines[index];
+        msg.style.opacity = 1;
+        index = (index + 1) % lines.length;
+      }, 500);
+    }
+
+    function createHeart(){
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      
+      const size = 15 + Math.random() * 20;
+      heart.style.setProperty('--heart-size', size + 'px');
+      
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = 5 + Math.random() * 5 + "s";
+      document.body.appendChild(heart);
+      
+      setTimeout(()=>heart.remove(), 10000);
+    }
+
+    setInterval(createHeart, 400);
+  </script>
+</body>
+</html>
